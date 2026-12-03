@@ -37,7 +37,8 @@ const fiveAcrossPage = ({ data }) => {
 
   const testimonials = data.allSanityFiveAcrossTestimonials.nodes[0] || {};
 
-  const fiveAcrossEvents = data.allSanityEvents.nodes || {};
+  const fiveAcrossEvents = data.allSanityEvents.nodes ?? [];
+  const nextEvent = fiveAcrossEvents[0];
 
   const scroll = () => {
     eventsRef.current.scrollIntoView({ behavior: "smooth" });
@@ -304,49 +305,42 @@ const fiveAcrossPage = ({ data }) => {
             </Title>
           </Col>
         </Row>
-        <Row className="mt-5 justify-content-center align-items-center">
-          {/* White box */}
-          <Col lg="6" md="6" xs="8" className="bg-white rounded-4">
-            <Container fluid className="mt-2">
-              <EventBriteModal link={data.allSanityEvents.nodes[0].linkToEvent}>
-                <Row>
-                  <Col className="d-flex justify-content-center align-items-center">
-                    {/* <StaticImage
+        {nextEvent ? (
+          <Row className="mt-5 justify-content-center align-items-center">
+            <Col lg="6" md="6" xs="8" className="bg-white rounded-4">
+              <Container fluid className="mt-2">
+                <EventBriteModal link={nextEvent.linkToEvent}>
+                  <Row>
+                    <Col className="d-flex justify-content-center align-items-center">
+                      <StaticImage
                         placeholder="blurred"
                         quality="100"
                         className="img-fluid"
-                        src="../../../images/5across-banner.png"
+                        src="../../../images/5AcrossLogo_15_black@6x.png"
                         alt="5across logo"
-                      /> */}
-                    <StaticImage
-                      placeholder="blurred"
-                      quality="100"
-                      className="img-fluid"
-                      src="../../../images/5AcrossLogo_15_black@6x.png"
-                      alt="5across logo"
-                    />
-                  </Col>
-                  {/* changed headings in this section from h6, font size utilities currently aren't working but should look normal once the utilities work */}
-                  <Col className="" lg="8">
-                    <h2 className="text--red  fw-bold">
-                      {data.allSanityEvents.nodes[0].date}
-                    </h2>{" "}
-                    {/*need to  */}
-                    <h4 className="text--black fw-light ">
-                      Location: {data.allSanityEvents.nodes[0].location}
-                    </h4>{" "}
-                    {/*Location*/}
-                    <h3 className="text--black ">
-                      {data.allSanityEvents.nodes[0].eventName ??
-                        "Untitled Event"}
-                    </h3>{" "}
-                    {/*title */}
-                  </Col>
-                </Row>
-              </EventBriteModal>
-            </Container>
-          </Col>
-        </Row>
+                      />
+                    </Col>
+                    <Col className="" lg="8">
+                      <h2 className="text--red  fw-bold">{nextEvent.date}</h2>
+                      <h4 className="text--black fw-light ">
+                        Location: {nextEvent.location}
+                      </h4>
+                      <h3 className="text--black ">
+                        {nextEvent.eventName ?? "Untitled Event"}
+                      </h3>
+                    </Col>
+                  </Row>
+                </EventBriteModal>
+              </Container>
+            </Col>
+          </Row>
+        ) : (
+          <Row className="mt-5 justify-content-center">
+            <Col className="text-center text-white">
+              <p>No upcoming events</p>
+            </Col>
+          </Row>
+        )}
         <Row className="mt-5">
           <Col xs={{ span: 2, offset: 7 }} className="d-none d-md-block">
             <motion.div
