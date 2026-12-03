@@ -512,7 +512,8 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
     redirectInBrowser: true,
   });
 
-  const emailSignatureLink = EMAIL_SIGNATURE_LINK;
+  const publishedSignature = await getEmailSignature({ graphql, reporter });
+  const emailSignatureLink = publishedSignature?.link || EMAIL_SIGNATURE_LINK;
   reporter.info(`Email signature: redirecting to ${emailSignatureLink}`);
   createRedirect({
     fromPath: `/email-signature`,
@@ -589,7 +590,8 @@ exports.onPostBuild = async ({ graphql, reporter }) => {
   const emailSignature = await getEmailSignature({ graphql, reporter });
   // Gatsby compiles this file, so __dirname is not the web directory.
   const publicDir = path.join(process.cwd(), "public");
-  replaceEmailSignatureRedirect(publicDir, EMAIL_SIGNATURE_LINK, reporter);
+  const emailSignatureLink = emailSignature?.link || EMAIL_SIGNATURE_LINK;
+  replaceEmailSignatureRedirect(publicDir, emailSignatureLink, reporter);
   const imageUrl = emailSignature?.image?.asset?.url;
   if (!imageUrl) {
     reporter.info(
