@@ -19,7 +19,7 @@ export default {
       type: "image",
       title: "Banner image",
       description:
-        "Used in staff email signatures. Replacing this image does not change the public URL. Publish here, then wait for the website to rebuild.",
+        "Used in staff email signatures. Replacing this image does not change the public URL. Publish, and the live banner updates without a site rebuild.",
       validation: (Rule) => Rule.required(),
     },
     {
@@ -33,7 +33,7 @@ export default {
       type: "url",
       title: "Banner link",
       description:
-        "Where the banner goes when clicked. The signature always uses https://awesomeinc.org/email-signature so you can change this destination without editing HTML.",
+        "Where the banner goes when clicked. The signature always uses https://awesomeinc.org/email-signature, and that redirect follows this link as soon as you publish.",
     },
   ],
 };

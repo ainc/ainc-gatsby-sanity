@@ -5,3 +5,7 @@
 [[edge_functions]]
   function = "email-signature"
   path = "/email-signature/"
+
+[[edge_functions]]
+  function = "email-signature-image"
+  path = "/images/unlisted/email-signature-banner.png"

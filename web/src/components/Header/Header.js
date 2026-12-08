@@ -115,24 +115,6 @@ const Header = () => {
                 </a>
               </Row>
             )}
-            <div className="nav-promo">
-              <a
-                className="button"
-                href="https://www.entrepreneurhof.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hall of Fame
-              </a>
-              <a
-                className="button"
-                href="/events/5across"
-                rel="noopener noreferrer"
-              >
-                5 Across Finals
-              </a>
-            </div>
-
             <Col className="desktop">
               <Nav.Link href="/events" className="text--white">
                 Events
