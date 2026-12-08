@@ -11,6 +11,30 @@ import Title from "../../../components/UI/Title/Title";
 import "../../../styles/main.scss";
 import * as styles from "./portfolio.module.scss";
 
+const seasonName = (yearValue) => {
+  const month = Number(String(yearValue || "").split("-")[1]);
+  if (!month) return null;
+  return month >= 8 ? "Fall" : "Spring";
+};
+
+const seasonsForYear = (companies) => {
+  const allYearEnd = companies.every((company) => {
+    const month = Number(String(company.year || "").split("-")[1]);
+    return month === 12;
+  });
+  if (allYearEnd) return null;
+
+  const buckets = { Fall: [], Spring: [] };
+  companies.forEach((company) => {
+    const season = seasonName(company.year) || "Fall";
+    buckets[season].push(company);
+  });
+
+  return ["Fall", "Spring"]
+    .filter((name) => buckets[name].length)
+    .map((name) => ({ name, companies: buckets[name] }));
+};
+
 const groupByYear = (companies) => {
   const groups = [];
 
@@ -26,8 +50,25 @@ const groupByYear = (companies) => {
     groups.push({ year, companies: [company] });
   });
 
-  return groups;
+  return groups.map((group) => ({
+    ...group,
+    seasons: seasonsForYear(group.companies),
+  }));
 };
+
+const CompanyGrid = ({ companies }) => (
+  <div className={styles.grid}>
+    {companies.map((node) => (
+      <FellowshipCompanyCard
+        key={node.id}
+        name={node.companyName}
+        url={node.companyURL}
+        image={node._rawFellowshipImage?.asset?.url}
+        status={node.status}
+      />
+    ))}
+  </div>
+);
 
 const PortfolioPage = ({ data }) => {
   const allFellowshipPortfolio = data.allSanityFellowshipPortfolio.nodes;
@@ -149,17 +190,16 @@ const PortfolioPage = ({ data }) => {
                     {group.companies.length === 1 ? "company" : "companies"}
                   </p>
                 </header>
-                <div className={styles.grid}>
-                  {group.companies.map((node) => (
-                    <FellowshipCompanyCard
-                      key={node.id}
-                      name={node.companyName}
-                      url={node.companyURL}
-                      image={node._rawFellowshipImage?.asset?.url}
-                      status={node.status}
-                    />
-                  ))}
-                </div>
+                {group.seasons ? (
+                  group.seasons.map((season) => (
+                    <div key={season.name} className={styles.season}>
+                      <h3 className={styles.seasonLabel}>{season.name}</h3>
+                      <CompanyGrid companies={season.companies} />
+                    </div>
+                  ))
+                ) : (
+                  <CompanyGrid companies={group.companies} />
+                )}
               </section>
             ))}
           </div>

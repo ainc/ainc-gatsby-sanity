@@ -90,6 +90,19 @@
   text-transform: uppercase;
 }
 
+.season + .season {
+  margin-top: 1.5rem;
+}
+
+.seasonLabel {
+  margin: 0 0 0.7rem;
+  color: $brand-color;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .grid {
   display: grid;
   gap: 0.9rem;
