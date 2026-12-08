@@ -1,4 +1,4 @@
-import { fetchEmailSignature } from "./email-signature-sanity.js";
+import { fetchEmailSignature } from "./lib/email-signature-sanity.js";
 
 export default async (_request, context) => {
   try {

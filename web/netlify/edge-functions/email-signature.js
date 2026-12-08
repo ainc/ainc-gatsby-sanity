@@ -1,7 +1,7 @@
 import {
   fetchEmailSignature,
   signatureLink,
-} from "./email-signature-sanity.js";
+} from "./lib/email-signature-sanity.js";
 
 export default async () => {
   let destination = signatureLink(null);
