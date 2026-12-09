@@ -3,12 +3,12 @@ import { Link } from "gatsby";
 import { HUB_OFFERINGS } from "../data/pageContent";
 import * as styles from "./workspaceShared.module.scss";
 
-const WorkspaceOfferingTiles = () => (
+const WorkspaceOfferingTiles = ({ images = {} }) => (
   <div className={styles.offeringGrid}>
     {HUB_OFFERINGS.map((item) => (
       <Link key={item.path} to={item.path} className={styles.offeringTile}>
         <img
-          src={item.image}
+          src={images[item.path] || item.image}
           alt={item.imageAlt || item.title}
           className={styles.offeringTileBg}
         />

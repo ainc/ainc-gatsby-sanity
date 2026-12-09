@@ -20,7 +20,20 @@ import {
 } from "../../workspace/data/pageContent";
 import * as styles from "../../workspace/shared/workspaceShared.module.scss";
 
-const WorkspacePage = () => {
+function publishedText(value, fallback) {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+
+const WorkspacePage = ({ pageContext }) => {
+  const content = pageContext.workspaceContent || {};
+  const offeringImages = {
+    "/coworking": content.coworkingImage,
+    "/private-office": content.privateOfficeImage,
+    "/virtual-office": content.privateOfficeImage,
+    "/conference-rooms": content.conferenceImage,
+    "/book-events": content.eventsImage,
+  };
+
   useEffect(() => {
     if (window.location.hash === "#tour") {
       window.location.replace(ZOHO_EMBEDS.bookTour);
@@ -30,10 +43,10 @@ const WorkspacePage = () => {
   return (
     <WorkspacePageShell>
       <WorkspaceSparkHero
-        eyebrow={HUB_HERO.eyebrow}
-        title={HUB_HERO.title}
-        lead={HUB_HERO.lead}
-        stats={HUB_HERO.stats}
+        eyebrow={publishedText(content.heroEyebrow, HUB_HERO.eyebrow)}
+        title={publishedText(content.heroTitle, HUB_HERO.title)}
+        lead={publishedText(content.heroLead, HUB_HERO.lead)}
+        stats={publishedText(content.heroStats, HUB_HERO.stats)}
         primaryCta={WORKSPACE_CTAS.bookTour}
         secondaryCta={WORKSPACE_CTAS.buyDayPass}
       />
@@ -43,10 +56,10 @@ const WorkspacePage = () => {
         eyebrow="A Place to Start. A Place to Stay."
         title="Explore Our Workspace"
       >
-        <WorkspaceOfferingTiles />
+        <WorkspaceOfferingTiles images={offeringImages} />
       </WorkspaceSparkSection>
 
-      <WorkspaceStartupsSection />
+      <WorkspaceStartupsSection image={content.startupsImage} />
 
       <WorkspaceSparkSection
         variant="light"
@@ -75,16 +88,18 @@ const WorkspacePage = () => {
         </div>
       </WorkspaceSparkSection>
 
-      <WorkspaceVideoStrip />
+      <WorkspaceVideoStrip videoUrl={content.videoUrl} />
       <WorkspaceSparkAmenities />
 
       <WorkspaceSparkSection
         variant="light"
-        eyebrow={HUB_STORY.eyebrow}
-        title={HUB_STORY.title}
+        eyebrow={publishedText(content.storyEyebrow, HUB_STORY.eyebrow)}
+        title={publishedText(content.storyTitle, HUB_STORY.title)}
         titleStyle="sub"
       >
-        <p className={styles.prose}>{HUB_STORY.body}</p>
+        <p className={styles.prose}>
+          {publishedText(content.storyBody, HUB_STORY.body)}
+        </p>
       </WorkspaceSparkSection>
 
       <WorkspaceSparkContact contactCta={null} />

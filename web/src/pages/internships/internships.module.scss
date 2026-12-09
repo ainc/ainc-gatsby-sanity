@@ -139,9 +139,12 @@
   position: absolute;
   bottom: 5%;
   left: 50%;
+  width: 90%;
   transform: translateX(-50%);
   color: rgb(96, 91, 91);
   font-weight: bold;
+  line-height: 1.05;
+  text-align: center;
   z-index: 10; /* below overlay pseudo-element (z-index 1) */
   pointer-events: none; /* text itself not clickable */
 }
