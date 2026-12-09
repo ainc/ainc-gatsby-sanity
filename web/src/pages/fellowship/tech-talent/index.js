@@ -4,6 +4,7 @@ import Layout from "../../../components/Layout/Layout";
 import SEO from "../../../components/seo";
 import ModalCustom from "../../../components/Modal/ModalCustom";
 import heroPhoto from "../../../images/tech-talent/hero.png";
+import requestPhoto from "../../../images/tech-talent/request.jpg";
 
 import "../../../styles/main.scss";
 import * as styles from "./tech-talent.module.scss";
@@ -165,15 +166,7 @@ const TechTalentPage = () => {
       </section>
 
       <section className={styles.request}>
-        <StaticImage
-          src="../../../images/tech-talent/request.png"
-          alt=""
-          className={styles.requestImage}
-          layout="fullWidth"
-          placeholder="blurred"
-          objectFit="cover"
-          objectPosition="center"
-        />
+        <img src={requestPhoto} alt="" className={styles.requestImage} />
         <div className={styles.requestContent}>
           <h2>Project Request Form</h2>
           <p>Let us know what you need.</p>
