@@ -24,9 +24,17 @@ function youtubeId(value) {
   }
 }
 
+function youtubeEmbedSrc(videoUrl) {
+  const params = new URLSearchParams({ rel: "0", autoplay: "1" });
+  if (typeof window !== "undefined" && window.location?.origin) {
+    params.set("origin", window.location.origin);
+  }
+  return `https://www.youtube.com/embed/${youtubeId(videoUrl)}?${params.toString()}`;
+}
+
 const WorkspaceVideoStrip = ({ videoUrl }) => {
   const [show, setShow] = useState(false);
-  const embedSrc = `https://www.youtube.com/embed/${youtubeId(videoUrl)}?rel=0&autoplay=1`;
+  const embedSrc = youtubeEmbedSrc(videoUrl);
 
   return (
     <>
@@ -62,6 +70,8 @@ const WorkspaceVideoStrip = ({ videoUrl }) => {
         lgShow={show}
         hide={() => setShow(false)}
         title="Workspace tour"
+        scrollable={false}
+        bodyClassName="bg-white"
         content={
           show ? (
             <div className={styles.videoFrame}>

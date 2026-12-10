@@ -1,43 +1,86 @@
 @import "../styles/mixins.scss";
 @import "../styles/variables.scss";
 
+// Tour button sits in the frame grid so it stays inside the border.
 .workspace-button {
-  position: absolute;
-  z-index: 2;
-  top: 1.5rem;
-  right: 8%;
-  @include screen-xs {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    top: auto;
-    right: auto;
-    margin: 0 auto 1rem;
-  }
-  @include screen-md {
-    display: flex;
-    justify-content: center;
-  }
-  @media (min-width: 1024px) {
-    top: 1.5rem;
-    right: 8%;
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 0.25rem auto 1.25rem;
+  line-height: 0;
+
+  img {
+    width: 72px;
+    height: 72px;
   }
 }
 .workspace-section {
   position: relative;
   background-color: #d1d1d1;
-  border-color: black;
-  @media (min-width: 1024px) {
-    background-image: url("../images/workspace-border.png");
-    background-repeat: no-repeat;
-    background-position: center 80%;
-    background-size: 85% 85%;
+  padding: 2.5rem 0 1rem;
+}
+.workspace-frame {
+  position: relative;
+}
+.workspace-heading {
+  text-align: center;
+  padding: 0 1rem 0.25rem;
+}
+@media (min-width: 1024px) {
+  .workspace-frame {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 72px;
+    align-items: start;
+    width: 100%;
+    max-width: 960px;
+    margin: 2.75rem auto 1.5rem;
+    border: 4px solid #fff;
+    border-radius: 8px;
+    padding: 1.5rem 1.5rem 0.5rem;
+  }
+
+  .workspace-heading {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: max-content;
+    max-width: 100%;
+    margin-top: -2.65rem;
+    padding: 0 1.25rem;
+    background: #d1d1d1;
+  }
+
+  .workspace-button {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0.35rem 0 0;
+  }
+
+  .workspace-body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .workspace-frame {
+    max-width: 1140px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .workspace-frame {
+    max-width: 1320px;
   }
 }
 
 .workspace-desk {
   position: relative;
   padding: 4rem 0 8rem;
+
+  @media (min-width: 1024px) {
+    padding-top: 1.5rem;
+  }
   background-image: url("../images/workspace-desk-bg-red.png");
   background-repeat: no-repeat;
   background-position: 50% 45%;

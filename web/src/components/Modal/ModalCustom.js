@@ -26,9 +26,9 @@ const ModalCustom = (props) => {
         aria-labelledby="example-modal-sizes-title-lg"
         backdropClassName={styles.modal}
         contentClassName={styles.modal}
-        scrollable
+        scrollable={props.scrollable !== false}
         centered
-        style={{ paddingTop: "100px" }}
+        style={props.scrollable === false ? undefined : { paddingTop: "100px" }}
       >
         {/* <Modal.Title>Test titlee</Modal.Title> */}
         {/* <div class="modal" tabindex="-1" role="dialog"> */}
@@ -47,7 +47,11 @@ const ModalCustom = (props) => {
 
         <Modal.Body
           className={
-            props.bgDark === true ? `` : `bg-white ${styles.modalContainer}`
+            props.bodyClassName
+              ? props.bodyClassName
+              : props.bgDark === true
+                ? ``
+                : `bg-white ${styles.modalContainer}`
           }
           style={{ color: "black" }}
         >

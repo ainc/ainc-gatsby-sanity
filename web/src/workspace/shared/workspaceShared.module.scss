@@ -810,7 +810,8 @@
 
 .videoFrame {
   position: relative;
-  width: 100%;
+  width: min(100%, calc(62vh * 16 / 9));
+  margin-inline: auto;
   aspect-ratio: 16 / 9;
 
   iframe {

@@ -18,6 +18,7 @@ const WorkspaceSparkCta = ({
   variant = "primary",
   className = "",
   asNavLink = false,
+  children,
 }) => {
   // `warm` mounts the iframe (invisibly) so it can start loading before the
   // user opens the modal; `open` controls visibility.
@@ -114,7 +115,7 @@ const WorkspaceSparkCta = ({
 
   // Preferred: open the Zoho embed in a popup modal (with iframe pre-warming)
   if (embedUrl) {
-    if (asNavLink) {
+    if (asNavLink || children) {
       return (
         <>
           <a
@@ -131,7 +132,7 @@ const WorkspaceSparkCta = ({
             onFocus={startWarming}
             onTouchStart={startWarming}
           >
-            {label}
+            {children || label}
           </a>
           {modal}
         </>

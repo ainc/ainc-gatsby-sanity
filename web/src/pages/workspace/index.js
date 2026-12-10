@@ -29,7 +29,7 @@ const WorkspacePage = ({ pageContext }) => {
   const offeringImages = {
     "/coworking": content.coworkingImage,
     "/private-office": content.privateOfficeImage,
-    "/virtual-office": content.privateOfficeImage,
+    "/virtual-office": content.virtualOfficeImage,
     "/conference-rooms": content.conferenceImage,
     "/book-events": content.eventsImage,
   };
