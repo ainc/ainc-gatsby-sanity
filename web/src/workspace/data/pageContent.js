@@ -3,8 +3,9 @@ import coworkingImg from "../../images/workspace/offering-coworking.jpg";
 import privateOfficeImg from "../../images/workspace/offering-private-office.jpg";
 import conferenceImg from "../../images/workspace/offering-conference.jpg";
 import eventsImg from "../../images/workspace/offering-events.jpg";
+import virtualOfficeImg from "../../images/workspace/virtual-space.jpg";
 
-/** Stock placeholders (Unsplash) — replace with Awesome Inc photography when ready */
+/** Awesome Inc photography. Files are resized for the web; keep originals out of this folder. */
 const OFFERING_MEDIA_BY_PATH = {
   "/coworking": {
     image: coworkingImg,
@@ -63,7 +64,7 @@ export const HUB_OFFERINGS = [
     path: "/virtual-office",
     description:
       "A downtown Lexington mailing address and member perks — without a desk.",
-    image: privateOfficeImg,
+    image: virtualOfficeImg,
     imageAlt: "Downtown mailing address and virtual office services",
   },
 ];

@@ -5,6 +5,43 @@ const { createFilePath } = require("gatsby-source-filesystem");
 const { paginate } = require("gatsby-awesome-pagination");
 const { createRedirect } = require("gatsby-plugin-netlify");
 
+const WORKSPACE_PAGE_QUERY = `*[_id=="workspacePage"][0]{
+  heroEyebrow, heroTitle, heroLead, heroStats,
+  storyEyebrow, storyTitle, storyBody, videoUrl,
+  "startupsImage": startupsImage.asset->url,
+  "coworkingImage": coworkingImage.asset->url,
+  "privateOfficeImage": privateOfficeImage.asset->url,
+  "conferenceImage": conferenceImage.asset->url,
+  "eventsImage": eventsImage.asset->url
+}`;
+
+let workspaceContentPromise;
+
+async function fetchPublishedWorkspace() {
+  const projectId = process.env.GATSBY_SANITY_PROJECT_ID || "y716vocf";
+  const dataset = process.env.GATSBY_SANITY_DATASET || "production";
+  const url = new URL(
+    `https://${projectId}.api.sanity.io/v2021-06-07/data/query/${dataset}`,
+  );
+  url.searchParams.set("query", WORKSPACE_PAGE_QUERY);
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Sanity query failed (${response.status})`);
+  }
+  const json = await response.json();
+  return json.result || null;
+}
+
+function loadWorkspaceContent(reporter) {
+  if (!workspaceContentPromise) {
+    workspaceContentPromise = fetchPublishedWorkspace().catch((error) => {
+      reporter?.warn?.(`Workspace page: ${error.message}`);
+      return null;
+    });
+  }
+  return workspaceContentPromise;
+}
+
 const EMAIL_SIGNATURE_IMAGE = "email-signature-banner.png";
 const EMAIL_SIGNATURE_LINK = "https://awesomeinc.org/events/5across/";
 const ZOOM_ROOM_URL = "https://us05web.zoom.us/j/3524348051?omn=87372291433";
@@ -549,15 +586,19 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
   }
 };
 
-exports.onCreatePage = ({ page, actions }) => {
+exports.onCreatePage = async ({ page, actions, reporter }) => {
   const { createPage, deletePage } = actions;
+  const context = {
+    ...page.context,
+    currentDate: getCurrentDate(),
+  };
+  if (page.path === "/workspace/") {
+    context.workspaceContent = await loadWorkspaceContent(reporter);
+  }
   deletePage(page);
   createPage({
     ...page,
-    context: {
-      ...page.context,
-      currentDate: getCurrentDate(),
-    },
+    context,
   });
 };
 exports.onCreateWebpackConfig = ({ stage, actions, getConfig }) => {

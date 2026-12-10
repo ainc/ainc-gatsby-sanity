@@ -66,6 +66,7 @@ import textSection from "./objects/textSection";
 import pagePortableText from "./objects/pagePortableText";
 import banner from "./documents/banner";
 import emailSignature from "./documents/emailSignature";
+import workspacePage from "./documents/workspacePage";
 // Then we give our schema to the builder and provide the result to Sanity
 export default [
   bioPortableText,
@@ -135,4 +136,5 @@ export default [
   partnershipSponsors,
   banner,
   emailSignature,
+  workspacePage,
 ];

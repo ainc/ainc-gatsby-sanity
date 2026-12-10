@@ -1,6 +1,6 @@
 import React from "react";
 import WorkspacePillars from "./WorkspacePillars";
-import startupsImage from "../../images/bootcampteampic.jpg";
+import startupsImage from "../../images/workspace/startups-space.jpg";
 import * as styles from "./workspaceShared.module.scss";
 
 const STARTUPS_COPY = {
@@ -10,12 +10,12 @@ const STARTUPS_COPY = {
   imageAlt: "Entrepreneurs collaborating at Awesome Inc Workspace",
 };
 
-const WorkspaceStartupsSection = () => (
+const WorkspaceStartupsSection = ({ image }) => (
   <section className={styles.sectionDark}>
     <div className={styles.sectionInner}>
       <div className={styles.contentSplit}>
         <div className={styles.contentSplitMedia}>
-          <img src={startupsImage} alt={STARTUPS_COPY.imageAlt} />
+          <img src={image || startupsImage} alt={STARTUPS_COPY.imageAlt} />
         </div>
         <div className={styles.contentSplitBody}>
           <div className={styles.sectionHeaderRight}>

@@ -105,9 +105,10 @@ const SeeTheSpace = (props) => {
                 height="500"
                 src={getEmbedUrl(videoLinkSrc)}
                 title="YouTube video player"
-                frameborder="0"
+                frameBorder="0"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
+                allowFullScreen
               ></iframe>
             }
           />

@@ -29,6 +29,9 @@ import FeatureCard from "../components/FeatureCard/FeatureCard";
 import HorizontalCard from "../components/HorizontalCard/HorizontalCard";
 import { GatsbyImage, StaticImage } from "gatsby-plugin-image";
 import { motion } from "framer-motion";
+import tourButton from "../images/schedule-a-tour-button-white.png";
+import WorkspaceSparkCta from "../workspace/shared/WorkspaceSparkCta";
+import { WORKSPACE_CTAS } from "../workspace/constants/ctaPlaceholders";
 
 import ModalCustom from "../components/Modal/ModalCustom";
 
@@ -172,23 +175,23 @@ const IndexPage = ({ data }) => {
     }
   };
 
-  const NewsletterSection = React.lazy(() =>
-    import("../components/Layout/Newsletter/Newsletter"),
+  const NewsletterSection = React.lazy(
+    () => import("../components/Layout/Newsletter/Newsletter"),
   );
-  const PodcastSection = React.lazy(() =>
-    import("../components/Layout/Podcast/Podcast"),
-  );
-
-  const Accomplishments = React.lazy(() =>
-    import("../components/Accomplishments/Accomplishments"),
+  const PodcastSection = React.lazy(
+    () => import("../components/Layout/Podcast/Podcast"),
   );
 
-  const CoreValue = React.lazy(() =>
-    import("../components/CustomCode/CoreValue/CoreValue"),
+  const Accomplishments = React.lazy(
+    () => import("../components/Accomplishments/Accomplishments"),
   );
 
-  const Startups = React.lazy(() =>
-    import("../components/Layout/Startups/Startups"),
+  const CoreValue = React.lazy(
+    () => import("../components/CustomCode/CoreValue/CoreValue"),
+  );
+
+  const Startups = React.lazy(
+    () => import("../components/Layout/Startups/Startups"),
   );
 
   const [isWorkspaceButton1Hovered, setIsWorkspaceButton1Hovered] =
@@ -419,97 +422,105 @@ const IndexPage = ({ data }) => {
 
       {/* WORKSPACE */}
       <section ref={section1Ref} id="workspace" className="workspace-section">
-        <Title className="pt-5 mb-2 text-uppercase text-center">
-          Workspace
-        </Title>
-        <Subtitle className=" text-uppercase text-center">
-          Join Our Workspace
-        </Subtitle>
-        <a
-          className="workspace-button"
-          href="https://awesomeu-awesomeinc.zohobookings.com/portal-embed#/4078485000002477056"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <StaticImage
-            src="../images/schedule-a-tour-button-white.png"
-            alt="Schedule a tour"
-            width={100}
-            height={100}
-            id="tour-button"
-          />
-        </a>
-        <Container>
-          <div className="workspace-desk">
-            <Row className="align-items-start">
-              <Col xs={12} sm={6}>
-                <div className="d-flex justify-content-center">
-                  <motion.div
-                    initial={{ opacity: 0.5, y: -50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0, duration: 0.4 }}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                  >
-                    <a href="/workspace/">
-                      <Card
-                        className="card--equal-width bg-secondary p-4 mb-3"
-                        onMouseEnter={() => setIsWorkspaceButton1Hovered(true)}
-                        onMouseLeave={() => setIsWorkspaceButton1Hovered(false)}
-                        style={{
-                          boxShadow: isWorkspaceButton1Hovered
-                            ? " 0 5px 10px rgba(162, 27, 34, 0.75)"
-                            : "inherit",
-                        }}
-                      >
-                        <Subtitle className="fw-bold text-center text-white">
-                          Functional Workspace
-                        </Subtitle>
-                        <p className="text-center text-white fw-bolder">
-                          An awesome space to work or host your next meeting.
-                        </p>
-                      </Card>
-                    </a>
-                  </motion.div>
-                </div>
-              </Col>
-              <Col xs={12} sm={6}>
-                <div className="d-flex justify-content-center">
-                  <motion.div
-                    initial={{ opacity: 0.5, y: -50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0, duration: 0.4 }}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.9 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                  >
-                    <a href="/workspace/">
-                      <Card
-                        className="card--equal-width bg-secondary p-4 mb-3"
-                        onMouseEnter={() => setIsWorkspaceButton2Hovered(true)}
-                        onMouseLeave={() => setIsWorkspaceButton2Hovered(false)}
-                        style={{
-                          boxShadow: isWorkspaceButton2Hovered
-                            ? " 0 5px 10px rgba(162, 27, 34, 0.75)"
-                            : "inherit",
-                        }}
-                      >
-                        <Subtitle className="fw-bold text-center text-white">
-                          Membership Benefits
-                        </Subtitle>
-                        <p className="text-center text-white fw-bolder">
-                          Flexible membership options and features to support
-                          your business operations.
-                        </p>
-                      </Card>
-                    </a>
-                  </motion.div>
-                </div>
-              </Col>
-            </Row>
+        <div className="workspace-frame">
+          <div className="workspace-heading">
+            <Title className="mb-2 text-uppercase text-center">Workspace</Title>
+            <Subtitle className="text-uppercase text-center">
+              Join Our Workspace
+            </Subtitle>
           </div>
-        </Container>
+          <WorkspaceSparkCta
+            cta={WORKSPACE_CTAS.bookTour}
+            className="workspace-button"
+          >
+            <img
+              src={tourButton}
+              alt="Schedule a tour"
+              width={72}
+              height={72}
+              id="tour-button"
+            />
+          </WorkspaceSparkCta>
+          <Container className="workspace-body">
+            <div className="workspace-desk">
+              <Row className="align-items-start">
+                <Col xs={12} sm={6}>
+                  <div className="d-flex justify-content-center">
+                    <motion.div
+                      initial={{ opacity: 0.5, y: -50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0, duration: 0.4 }}
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                    >
+                      <a href="/workspace/">
+                        <Card
+                          className="card--equal-width bg-secondary p-4 mb-3"
+                          onMouseEnter={() =>
+                            setIsWorkspaceButton1Hovered(true)
+                          }
+                          onMouseLeave={() =>
+                            setIsWorkspaceButton1Hovered(false)
+                          }
+                          style={{
+                            boxShadow: isWorkspaceButton1Hovered
+                              ? " 0 5px 10px rgba(162, 27, 34, 0.75)"
+                              : "inherit",
+                          }}
+                        >
+                          <Subtitle className="fw-bold text-center text-white">
+                            Functional Workspace
+                          </Subtitle>
+                          <p className="text-center text-white fw-bolder">
+                            An awesome space to work or host your next meeting.
+                          </p>
+                        </Card>
+                      </a>
+                    </motion.div>
+                  </div>
+                </Col>
+                <Col xs={12} sm={6}>
+                  <div className="d-flex justify-content-center">
+                    <motion.div
+                      initial={{ opacity: 0.5, y: -50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0, duration: 0.4 }}
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                    >
+                      <a href="/workspace/">
+                        <Card
+                          className="card--equal-width bg-secondary p-4 mb-3"
+                          onMouseEnter={() =>
+                            setIsWorkspaceButton2Hovered(true)
+                          }
+                          onMouseLeave={() =>
+                            setIsWorkspaceButton2Hovered(false)
+                          }
+                          style={{
+                            boxShadow: isWorkspaceButton2Hovered
+                              ? " 0 5px 10px rgba(162, 27, 34, 0.75)"
+                              : "inherit",
+                          }}
+                        >
+                          <Subtitle className="fw-bold text-center text-white">
+                            Membership Benefits
+                          </Subtitle>
+                          <p className="text-center text-white fw-bolder">
+                            Flexible membership options and features to support
+                            your business operations.
+                          </p>
+                        </Card>
+                      </a>
+                    </motion.div>
+                  </div>
+                </Col>
+              </Row>
+            </div>
+          </Container>
+        </div>
       </section>
 
       {/* SOFTWARE DEVELOPMENT */}

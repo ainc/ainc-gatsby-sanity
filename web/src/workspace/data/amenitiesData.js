@@ -10,7 +10,7 @@ import Mentor from "../../images/mentor.png";
 import Lightbulb from "../../images/indoor-outdoor.png";
 import Scooter from "../../images/electric-scooter.png";
 import ThreeDPrinter from "../../images/3d-printer.png";
-import SecondMonitor from "../../images/second-monitor.svg";
+import SecondMonitor from "../../images/second-monitor.png";
 import AllHoursAccess from "../../images/24-7-access.svg";
 import PhoneBooth from "../../images/phone-booth.svg";
 

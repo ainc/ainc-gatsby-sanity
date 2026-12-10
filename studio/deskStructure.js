@@ -550,7 +550,28 @@ export default (S) =>
                             "Team Alpha Members",
                           ),
                         ),
+                      S.listItem()
+                        .id("internAlumniLogos")
+                        .title("Where Our Interns Work")
+                        .icon(MdPhotoLibrary)
+                        .child(
+                          S.document()
+                            .schemaType("imageSlider")
+                            .documentId("da48c009-82b5-43eb-a3a0-b27ae2597f1c")
+                            .title("Where Our Interns Work"),
+                        ),
                     ]),
+                ),
+
+              S.listItem()
+                .id("workspacePage")
+                .title("Workspace (/workspace)")
+                .icon(FaBuilding)
+                .child(
+                  S.document()
+                    .schemaType("workspacePage")
+                    .documentId("workspacePage")
+                    .title("Workspace"),
                 ),
 
               // Press
@@ -1200,7 +1221,29 @@ export default (S) =>
                             "Team Alpha Members",
                           ),
                         ),
+                      S.listItem()
+                        .id("ap_internAlumniLogos")
+                        .title("Where Our Interns Work")
+                        .icon(MdPhotoLibrary)
+                        .child(
+                          S.document()
+                            .schemaType("imageSlider")
+                            .documentId("da48c009-82b5-43eb-a3a0-b27ae2597f1c")
+                            .title("Where Our Interns Work"),
+                        ),
                     ]),
+                ),
+
+              S.listItem()
+                .id("ap_workspacePage")
+                .title("Workspace (/workspace)")
+                .icon(FaBuilding)
+                .child(
+                  S.document()
+                    .id("ap_workspaceDoc")
+                    .schemaType("workspacePage")
+                    .documentId("workspacePage")
+                    .title("Workspace"),
                 ),
 
               // INTRO TO WEB DEVELOPMENT
@@ -1280,6 +1323,7 @@ export default (S) =>
                     "footer",
                     "banner",
                     "emailSignature",
+                    "workspacePage",
                     "fellowshipKPIs",
                     "courses",
                     "bootcampTestimonials",

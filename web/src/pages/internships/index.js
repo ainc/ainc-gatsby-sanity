@@ -47,7 +47,7 @@ export const query = graphql`
         }
       }
     }
-    sanityImageSlider(title: { eq: "Intern Alumni Logos" }) {
+    sanityImageSlider(_id: { eq: "da48c009-82b5-43eb-a3a0-b27ae2597f1c" }) {
       slides {
         active
         image {
